@@ -34,6 +34,25 @@ def set_korean_font():
 set_korean_font()
 st.set_page_config(page_title="대용량 수요처 이상 감지 대시보드", layout="wide")
 
+# ─────────────────────────────────────────────────────────
+# 접속 비밀번호 (첫 화면 로그인)
+# ─────────────────────────────────────────────────────────
+APP_PASSWORD = "1234"
+
+if not st.session_state.get("authenticated", False):
+    st.title("🔒 대용량 수요처 이상 감지 대시보드")
+    st.caption("접속하려면 비밀번호를 입력하세요.")
+    with st.form("login_form"):
+        _pw_input = st.text_input("비밀번호", type="password", key="login_pw")
+        _login_clicked = st.form_submit_button("로그인", type="primary")
+    if _login_clicked:
+        if _pw_input == APP_PASSWORD:
+            st.session_state["authenticated"] = True
+            st.rerun()
+        else:
+            st.error("비밀번호가 올바르지 않습니다.")
+    st.stop()
+
 DEFAULT_SALES_XLSX = "판매량(계획_실적).xlsx"
 REPO_NAME = "Han11112222/quarterly-sales-report"
 GITHUB_RAW_BASE = f"https://raw.githubusercontent.com/{REPO_NAME}/main"
